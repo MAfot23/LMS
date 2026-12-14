@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Login System</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Auth Card (Login / Sign Up) -->
+    <section id="auth-card" class="card" aria-live="polite">
+      <div class="card-header">
+        <h1 id="form-title">Welcome back</h1>
+        <p id="form-subtitle">Sign in to your account to continue</p>
+      </div>
+
+      <div id="alert-box" class="alert hidden" role="alert"></div>
+
+      <form id="auth-form" novalidate>
+        <div id="name-group" class="form-group hidden">
+          <label for="name">Full Name</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Alex Morgan"
+            autocomplete="name"
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+              minlength="6"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              class="toggle-password"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div id="remember-group" class="form-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="remember-me" />
+            <span>Remember me</span>
+          </label>
+        </div>
+
+        <button type="submit" id="submit-btn" class="btn btn-primary">
+          Sign In
+        </button>
+      </form>
+
+      <div class="demo-hint" id="demo-hint">
+        Demo account: <code>demo@example.com</code> / <code>password123</code>
+      </div>
+
+      <div class="card-footer">
+        <span id="toggle-text">Don't have an account?</span>
+        <button type="button" id="toggle-mode-btn" class="link-btn">
+          Sign Up
+        </button>
+      </div>
+    </section>
+
+    <!-- Logged-In Dashboard Card -->
+    <section id="dashboard-card" class="card hidden">
+      <div class="avatar" id="user-avatar" aria-hidden="true">U</div>
+      <div class="card-header">
+        <h1>Hello, <span id="user-name">User</span>!</h1>
+        <p id="user-email" class="muted-email"></p>
+      </div>
+
+      <div class="status-badge">Signed in</div>
+
+      <p class="dashboard-note">
+        Your session is stored locally in your browser. You can refresh the page
+        and stay logged in, or click below to sign out.
+      </p>
+
+      <button type="button" id="logout-btn" class="btn btn-secondary">
+        Sign Out
+      </button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
